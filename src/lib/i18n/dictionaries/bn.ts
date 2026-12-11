@@ -120,6 +120,7 @@ export const bn: Dictionary = {
     invoices: "ইনভয়েস ও বকেয়া",
     receipts: "রসিদ ও হিস্ট্রি",
     expenses: "ব্যয় ব্যবস্থাপনা",
+    messages: "মেসেজ ও নোটিশ",
     marksEntry: "মার্কস এন্ট্রি",
     myChildren: "আমার সন্তান",
     feesReceipts: "ফি ও রসিদ",

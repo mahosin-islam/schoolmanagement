@@ -72,6 +72,18 @@ enum ExamStatus {
   PUBLISHED
 }
 
+enum MessageDirection {
+  STAFF_TO_GUARDIAN
+  GUARDIAN_TO_STAFF
+}
+
+enum MessageTargetScope {
+  ALL_SCHOOL
+  CLASS
+  INDIVIDUAL
+  SCHOOL_OFFICE
+}
+
 // ============================================================================
 // Authentication (Better Auth)
 // ============================================================================
@@ -89,9 +101,11 @@ model User {
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
-  sessions Session[]
-  accounts Account[]
-  guardian Guardian?
+  sessions         Session[]
+  accounts         Account[]
+  guardian         Guardian?
+  sentMessages     SchoolMessage[]          @relation("SentSchoolMessages")
+  receivedMessages SchoolMessageRecipient[] @relation("ReceivedSchoolMessages")
 
   @@map("user")
 }
@@ -284,6 +298,7 @@ model Student {
   feeInvoices FeeInvoice[]
   payments    Payment[]
   examMarks   ExamMark[]
+  messages    SchoolMessage[]
 
   @@index([status])
   @@index([fullName])
@@ -587,4 +602,53 @@ model ExamMark {
   @@index([examinationId, classSubjectId])
   @@index([studentId])
   @@map("exam_mark")
+}
+
+// ============================================================================
+// Two-Way School Messaging & Guardian Notifications
+// ============================================================================
+
+model SchoolMessage {
+  id             String             @id @default(cuid())
+  direction      MessageDirection
+  targetScope    MessageTargetScope
+  targetLabel    String
+  subject        String
+  body           String
+  isUrgent       Boolean            @default(false)
+  sendEmailAlert Boolean            @default(true)
+  senderId       String
+  sender         User               @relation("SentSchoolMessages", fields: [senderId], references: [id], onDelete: Cascade)
+  studentId      String?
+  student        Student?           @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  replyToId      String?
+  replyTo        SchoolMessage?     @relation("SchoolMessageReplies", fields: [replyToId], references: [id], onDelete: SetNull)
+  replies        SchoolMessage[]    @relation("SchoolMessageReplies")
+  createdAt      DateTime           @default(now())
+
+  recipients SchoolMessageRecipient[]
+
+  @@index([direction, createdAt])
+  @@index([senderId, createdAt])
+  @@map("school_message")
+}
+
+model SchoolMessageRecipient {
+  id                  String        @id @default(cuid())
+  messageId           String
+  message             SchoolMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  recipientUserId     String?
+  recipientUser       User?         @relation("ReceivedSchoolMessages", fields: [recipientUserId], references: [id], onDelete: Cascade)
+  recipientEmail      String
+  recipientName       String
+  matchedStudentsNote String?
+  isRead              Boolean       @default(false)
+  readAt              DateTime?
+  emailSent           Boolean       @default(false)
+  createdAt           DateTime      @default(now())
+
+  @@unique([messageId, recipientEmail])
+  @@index([recipientUserId, isRead])
+  @@index([recipientEmail, isRead])
+  @@map("school_message_recipient")
 }

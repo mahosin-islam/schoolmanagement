@@ -18,7 +18,8 @@ export type CacheTag =
   | "admissions"
   | "finance"
   | "examinations"
-  | "users";
+  | "users"
+  | "messages";
 
 interface CacheEntry {
   value: unknown;

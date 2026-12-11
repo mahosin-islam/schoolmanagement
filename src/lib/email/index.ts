@@ -2,6 +2,7 @@ import nodemailer from "nodemailer";
 import { Resend } from "resend";
 import {
   buildPasswordResetEmailTemplate,
+  buildSchoolMessageEmailTemplate,
   buildVerificationEmailTemplate,
 } from "./templates";
 
@@ -215,5 +216,34 @@ export async function sendPasswordResetEmailMessage(params: {
     to: params.to,
     ...template,
     devActionUrl: params.url,
+  });
+}
+
+export async function sendSchoolMessageEmail(params: {
+  to: string;
+  recipientName: string;
+  senderName: string;
+  schoolName: string;
+  subject: string;
+  body: string;
+  isUrgent: boolean;
+  contextNote?: string | null;
+  portalUrl: string;
+}): Promise<SendEmailResult> {
+  const template = buildSchoolMessageEmailTemplate({
+    recipientName: params.recipientName,
+    senderName: params.senderName,
+    schoolName: params.schoolName,
+    subject: params.subject,
+    body: params.body,
+    isUrgent: params.isUrgent,
+    contextNote: params.contextNote,
+    portalUrl: params.portalUrl,
+  });
+
+  return sendEmail({
+    to: params.to,
+    ...template,
+    devActionUrl: params.portalUrl,
   });
 }

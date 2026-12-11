@@ -16,6 +16,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageSquare,
   Receipt,
   Settings,
   ShieldCheck,
@@ -41,6 +42,7 @@ interface DashboardShellProps {
   userName: string;
   userEmail: string;
   hasLinkedChildren?: boolean;
+  unreadMessagesCount?: number;
   children: React.ReactNode;
 }
 
@@ -49,6 +51,7 @@ interface SidebarNavItem {
   href: string;
   icon: LucideIcon;
   exact?: boolean;
+  showUnreadBadge?: boolean;
 }
 
 const ROLE_SIDEBAR_ITEMS: Record<UserRole, readonly SidebarNavItem[]> = {
@@ -73,12 +76,14 @@ const ROLE_SIDEBAR_ITEMS: Record<UserRole, readonly SidebarNavItem[]> = {
     { labelKey: "invoices", href: "/staff/invoices", icon: FileText },
     { labelKey: "receipts", href: "/staff/receipts", icon: Receipt },
     { labelKey: "expenses", href: "/staff/expenses", icon: BookOpen },
+    { labelKey: "messages", href: "/staff/messages", icon: MessageSquare, showUnreadBadge: true },
   ],
   GUARDIAN: [
     { labelKey: "overview", href: "/guardian", icon: LayoutDashboard, exact: true },
     { labelKey: "myChildren", href: "/guardian/children", icon: GraduationCap },
     { labelKey: "feesReceipts", href: "/guardian/fees", icon: Receipt },
     { labelKey: "publishedResults", href: "/guardian/results", icon: Award },
+    { labelKey: "messages", href: "/guardian/messages", icon: MessageSquare, showUnreadBadge: true },
   ],
 };
 
@@ -97,6 +102,7 @@ export function DashboardShell({
   userName,
   userEmail,
   hasLinkedChildren,
+  unreadMessagesCount = 0,
   children,
 }: DashboardShellProps) {
   const pathname = usePathname();
@@ -161,14 +167,22 @@ export function DashboardShell({
                 prefetch={true}
                 onClick={() => setSidebarOpen(false)}
                 className={cn(
-                  "flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
+                  "flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
                   isActive
                     ? "bg-sidebar-accent text-sidebar-accent-foreground"
                     : "text-sidebar-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
-                <Icon className="size-4 shrink-0" />
-                <span>{t.sidebar[item.labelKey]}</span>
+                <span className="flex items-center gap-2.5 min-w-0">
+                  <Icon className="size-4 shrink-0" />
+                  <span className="truncate">{t.sidebar[item.labelKey]}</span>
+                </span>
+                {item.showUnreadBadge && unreadMessagesCount > 0 && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-red-500 px-2 py-0.5 text-[11px] font-semibold leading-none text-white shadow-xs">
+                    <span className="size-1.5 rounded-full bg-white animate-pulse" />
+                    {unreadMessagesCount > 99 ? "99+" : unreadMessagesCount}
+                  </span>
+                )}
               </Link>
             );
           })}
@@ -239,9 +253,12 @@ export function DashboardShell({
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label={t.nav.openMenu}
-              className="inline-flex size-9 items-center justify-center rounded-full border border-border bg-background text-foreground hover:bg-muted lg:hidden cursor-pointer"
+              className="relative inline-flex size-9 items-center justify-center rounded-full border border-border bg-background text-foreground hover:bg-muted lg:hidden cursor-pointer"
             >
               <Menu className="size-4.5" />
+              {unreadMessagesCount > 0 && (
+                <span className="absolute -right-0.5 -top-0.5 flex size-3 rounded-full bg-red-500 ring-2 ring-background" />
+              )}
             </button>
             <span className="text-sm font-medium text-foreground sm:text-base">
               {roleLabel}

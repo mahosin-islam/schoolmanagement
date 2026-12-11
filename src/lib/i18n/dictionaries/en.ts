@@ -118,6 +118,7 @@ export const en = {
     invoices: "Invoices & Dues",
     receipts: "Receipts & History",
     expenses: "Expenses",
+    messages: "Messages",
     marksEntry: "Marks Entry",
     myChildren: "My Children",
     feesReceipts: "Fees & Receipts",

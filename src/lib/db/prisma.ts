@@ -40,7 +40,9 @@ function isStaleClient(client: PrismaClient | undefined): boolean {
     typeof record.receipt === "undefined" ||
     typeof record.expense === "undefined" ||
     typeof record.examination === "undefined" ||
-    typeof record.examMark === "undefined"
+    typeof record.examMark === "undefined" ||
+    typeof record.schoolMessage === "undefined" ||
+    typeof record.schoolMessageRecipient === "undefined"
   );
 }
 
