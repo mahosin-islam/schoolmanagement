@@ -22,7 +22,7 @@ export function BrandLogo({
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+        "inline-flex min-w-0 items-center gap-2 sm:gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
         className,
       )}
     >
@@ -30,7 +30,7 @@ export function BrandLogo({
         <GraduationCap className="size-4.5" strokeWidth={2.2} />
       </span>
       {!compact && (
-        <span className="text-base font-bold tracking-tight text-foreground">
+        <span className="text-sm leading-tight font-semibold tracking-tight text-foreground sm:text-base sm:font-bold">
           <span className="text-primary">{t.brand.first}</span>{" "}
           {t.brand.second}
         </span>

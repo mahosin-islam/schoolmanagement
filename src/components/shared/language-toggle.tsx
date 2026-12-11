@@ -28,8 +28,8 @@ export function LanguageToggle({
         onClick={() => setLocale("en")}
         aria-pressed={locale === "en"}
         className={cn(
-          "rounded-full transition-colors cursor-pointer",
-          compact ? "px-2 py-1 text-[11px]" : "px-2.5 py-1 text-xs",
+          "rounded-full transition-colors cursor-pointer whitespace-nowrap",
+          compact ? "px-1.5 py-0.5 text-[11px] sm:px-2 sm:py-1" : "px-2.5 py-1 text-xs",
           locale === "en"
             ? "bg-background font-semibold text-foreground shadow-2xs"
             : "text-muted-foreground hover:text-foreground",
@@ -42,8 +42,8 @@ export function LanguageToggle({
         onClick={() => setLocale("bn")}
         aria-pressed={locale === "bn"}
         className={cn(
-          "rounded-full transition-colors cursor-pointer",
-          compact ? "px-2 py-1 text-[11px]" : "px-2.5 py-1 text-xs",
+          "rounded-full transition-colors cursor-pointer whitespace-nowrap",
+          compact ? "px-1.5 py-0.5 text-[11px] sm:px-2 sm:py-1" : "px-2.5 py-1 text-xs",
           locale === "bn"
             ? "bg-background font-semibold text-primary shadow-2xs"
             : "text-muted-foreground hover:text-foreground",

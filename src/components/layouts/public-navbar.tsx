@@ -41,7 +41,7 @@ export function PublicNavbar() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
-      <div className="flex h-16 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-10 xl:px-14">
+      <div className="flex h-16 w-full items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-10 xl:px-14">
         <BrandLogo />
 
         {/* Desktop navigation */}
@@ -54,7 +54,7 @@ export function PublicNavbar() {
               item.href === "/"
                 ? pathname === "/"
                 : pathname === item.href ||
-                  pathname.startsWith(`${item.href}/`);
+                pathname.startsWith(`${item.href}/`);
 
             return (
               <Link
@@ -109,7 +109,7 @@ export function PublicNavbar() {
         </div>
 
         {/* Tablet & Mobile right actions */}
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
           <LanguageToggle compact />
 
           {!isPending && user ? (
@@ -117,19 +117,19 @@ export function PublicNavbar() {
               href={dashboardHref}
               title={`${user.name || user.email} (${roleLabel}) — ${t.nav.openDashboard}`}
               aria-label={`${t.nav.openDashboard} (${roleLabel})`}
-              className="flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-[#f9733a] to-[#e54d1a] text-sm font-bold text-white shadow-xs ring-2 ring-primary/15"
+              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#f9733a] to-[#e54d1a] text-xs font-bold text-white shadow-xs ring-2 ring-primary/15 sm:size-9 sm:text-sm"
             >
               {avatarLetter}
             </Link>
           ) : (
             <Link
-              href="/register"
+              href="/login"
               className={cn(
                 buttonVariants({ variant: "default", size: "pill" }),
-                "h-9 px-3.5 text-xs",
+                "h-8 shrink-0 px-3 text-xs whitespace-nowrap sm:h-9 sm:px-3.5",
               )}
             >
-              {t.nav.register}
+              {t.nav.signIn}
             </Link>
           )}
 
@@ -138,12 +138,12 @@ export function PublicNavbar() {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex size-9 items-center justify-center rounded-full border border-border bg-background text-foreground shadow-2xs transition-colors hover:bg-muted cursor-pointer"
+            className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-background text-foreground shadow-2xs transition-colors hover:bg-muted cursor-pointer sm:size-9"
           >
             {mobileMenuOpen ? (
-              <X className="size-4.5" />
+              <X className="size-4" />
             ) : (
-              <Menu className="size-4.5" />
+              <Menu className="size-4" />
             )}
           </button>
         </div>
@@ -158,7 +158,7 @@ export function PublicNavbar() {
                 item.href === "/"
                   ? pathname === "/"
                   : pathname === item.href ||
-                    pathname.startsWith(`${item.href}/`);
+                  pathname.startsWith(`${item.href}/`);
 
               return (
                 <Link
