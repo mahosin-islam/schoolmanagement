@@ -9,6 +9,8 @@ import type { ExamStatus } from "../../../prisma/generated/client/client";
 
 function revalidateExamPaths() {
   invalidateQueryCache("examinations");
+  revalidatePath("/notices");
+  revalidatePath("/academics");
   revalidatePath("/staff");
   revalidatePath("/staff/marks");
   revalidatePath("/admin");

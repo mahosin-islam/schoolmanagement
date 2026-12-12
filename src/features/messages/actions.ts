@@ -28,6 +28,7 @@ function getAppBaseUrl(): string {
 
 function revalidateMessagingViews() {
   invalidateQueryCache("messages");
+  revalidatePath("/notices");
   revalidatePath("/staff/messages");
   revalidatePath("/guardian/messages");
   revalidatePath("/staff", "layout");

@@ -59,7 +59,7 @@ export const en = {
     home: {
       title: "Run your whole school from one place.",
       description:
-        "Landing page content will be designed in the next step. Use Sign in or Guardian Register to test authentication and role-based dashboards.",
+        "Admissions, student ID cards, monthly fee collection, exam marksheets, and instant guardian notifications — built for Bangladeshi schools in English & Bangla.",
     },
     about: {
       title: "About Our School",
