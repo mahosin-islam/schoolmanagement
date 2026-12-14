@@ -18,7 +18,7 @@ export function FinalCtaSection() {
           <h2 className="mx-auto max-w-2xl font-serif text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
             {isBn
               ? "ডিজিটাল স্কুল ব্যবস্থাপনায় যুক্ত হোন আজই"
-              : "Ready to run your school with clarity?"}
+              : "Ready to run your school  clarity?"}
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
             {isBn
