@@ -1,6 +1,6 @@
 # School Management
 
-A **Modular Monolithic** School Management application built with **Next.js App Router**, **TypeScript (Strict Mode)**, **Tailwind CSS v4**, **shadcn/ui**, **PostgreSQL**, **Prisma ORM 7**, and **Better Auth**.
+A **Modular Monolithic** School Management application built with **Next.js App Router**, **TypeScript (Strict Mode)**, **Tailwind CSS v4* Posgresql*, **shadcn/ui**, **PostgreSQL**, **Prisma ORM 7**, and **Better Auth**.
 
 ---
 
@@ -130,5 +130,3 @@ Open [http://localhost:3000](http://localhost:3000).
 ---
 
 ## Documentation
-
-- [Authentication & Authorization Setup](./docs/AUTHENTICATION.md)
